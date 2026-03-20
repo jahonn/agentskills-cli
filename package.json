@@ -1,0 +1,25 @@
+{
+  "name": "@jahonn/agentskills-cli",
+  "version": "1.0.0",
+  "description": "Universal Agent Skills installer — install SKILL.md skills to Claude Code, Codex, Trae, Cursor, VS Code, and 20+ AI coding tools with one command.",
+  "main": "src/index.js",
+  "bin": {
+    "agentskills": "bin/cli.js"
+  },
+  "type": "module",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "trae",
+    "cursor",
+    "ai-coding",
+    "skills",
+    "installer"
+  ],
+  "license": "MIT",
+  "dependencies": {},
+  "engines": {
+    "node": ">=18"
+  }
+}
