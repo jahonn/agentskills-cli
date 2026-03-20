@@ -1,104 +1,108 @@
-# skill-installer
+# agentskills-cli
 
-Universal Agent Skills installer — one command, 20+ AI coding tools.
-
-Install, uninstall, and manage [Agent Skills](https://agentskills.io) across Claude Code, OpenAI Codex, Trae, Cursor, VS Code, Gemini CLI, and more.
-
-## Quick Start
+Universal [Agent Skills](https://agentskills.io) installer — one command to install skills across Claude Code, Codex, Trae, Cursor, Gemini CLI, and 20+ AI coding tools.
 
 ```bash
-# Install a skill to all detected tools
-npx skill-installer install ./my-skill
+npm install -g @jahonn/agentskills-cli
+```
 
-# Install to specific tools
-npx skill-installer install ./my-skill -t claude,codex
+## Problem
 
-# See what tools you have
-npx skill-installer detect
+You write an Agent Skill. You want it in Claude Code, Codex, Cursor, and Trae. That's 4 manual copies to 4 different directories. If you update the skill, copy again.
 
-# List installed skills
-npx skill-installer list
+**One skill, many tools. One command.**
+
+```bash
+# Before
+cp my-skill ~/.claude/skills/
+cp my-skill ~/.codex/skills/
+cp my-skill ~/.cursor/rules/
+cp my-skill ~/.trae/skills/
+
+# After
+agentskills install ./my-skill -t all
 ```
 
 ## Commands
 
-| Command | Alias | Description |
+| Command | Alias | What it does |
 |---------|-------|-------------|
-| `install <path>` | `i` | Install a skill |
-| `uninstall <name>` | `rm` | Remove a skill |
-| `list` | `ls` | List installed skills |
-| `detect` | — | Detect installed AI tools |
-| `validate <path>` | `check` | Validate a skill |
+| `install <path>` | `i` | Install a skill to target tools |
+| `uninstall <name>` | `rm` | Remove a skill from target tools |
+| `list` | `ls` | List installed skills across all tools |
+| `detect` | — | Show which AI tools are installed |
+| `validate <path>` | `check` | Validate SKILL.md against the spec |
 
-## Options
+## Quick Start
 
-| Flag | Description |
-|------|-------------|
-| `-t, --targets <list>` | Comma-separated tool IDs (default: `auto`). Use `all` for every tool. |
-| `-f, --force` | Overwrite existing installations |
-| `-q, --quiet` | Minimal output |
+```bash
+# See which tools you have
+agentskills detect
+
+# Install a skill to all detected tools
+agentskills install ./my-skill
+
+# Install to specific tools
+agentskills install ./my-skill -t claude,codex,trae
+
+# Install to every known tool
+agentskills install ./my-skill -t all
+
+# Validate before installing
+agentskills validate ./my-skill
+
+# List what's installed
+agentskills list
+
+# Uninstall everywhere
+agentskills uninstall my-skill -t all
+```
 
 ## Supported Tools
 
-| ID | Tool |
-|----|------|
-| `claude` | Claude Code |
-| `codex` | OpenAI Codex |
-| `trae` | Trae (ByteDance) |
-| `cursor` | Cursor |
-| `vscode` | VS Code / GitHub Copilot |
-| `gemini` | Gemini CLI |
-| `goose` | Goose (Block) |
-| `junie` | Junie (JetBrains) |
-| `amp` | Amp |
-| `openhands` | OpenHands |
+| ID | Tool | Skill Directory |
+|----|------|----------------|
+| `claude` | Claude Code | `~/.claude/skills/` |
+| `codex` | OpenAI Codex | `~/.codex/skills/` |
+| `trae` | Trae (ByteDance) | `~/.trae/skills/` |
+| `cursor` | Cursor | `.cursor/rules/` |
+| `vscode` | VS Code / GitHub Copilot | `.github/copilot/skills/` |
+| `gemini` | Gemini CLI | `~/.gemini/skills/` |
+| `goose` | Goose (Block) | `~/.goose/skills/` |
+| `junie` | Junie (JetBrains) | `~/.junie/skills/` |
+| `amp` | Amp | `~/.amp/skills/` |
+| `openhands` | OpenHands | `~/.openhands/skills/` |
 
-## How It Works
-
-1. **Detect** — Scans for installed AI tools by checking config directories and binaries
-2. **Validate** — Checks SKILL.md frontmatter against the [Agent Skills spec](https://agentskills.io/specification)
-3. **Install** — Copies the skill directory to each tool's skill folder
-4. **Manage** — List and uninstall skills across all tools
+Auto-detect scans for installed tools. Uninstalled tools are skipped.
 
 ## Skill Format
 
-Skills follow the [Agent Skills open standard](https://agentskills.io):
+Skills follow the [Agent Skills open standard](https://agentskills.io/specification):
 
 ```
 my-skill/
-├── SKILL.md          # Required: metadata + instructions
+├── SKILL.md          # Required: YAML frontmatter + instructions
 ├── scripts/          # Optional: executable code
-├── references/       # Optional: documentation
+├── references/       # Optional: reference documentation
 └── assets/           # Optional: templates, resources
 ```
 
-SKILL.md frontmatter:
-```yaml
+Minimal `SKILL.md`:
+
+```markdown
 ---
 name: my-skill
 description: What this skill does and when to use it.
 ---
+
+Your instructions here.
 ```
 
-## Examples
+## Related
 
-```bash
-# Install from ClawHub skill
-clawhub install pm-agent
-skill-installer install ./skills/pm-agent
-
-# Install to all tools
-skill-installer install ./my-skill -t all
-
-# Auto-detect and install
-skill-installer install ./my-skill
-
-# Check if a skill is valid
-skill-installer validate ./my-skill
-
-# Remove from everywhere
-skill-installer uninstall my-skill -t all
-```
+- [Agent Skills Spec](https://agentskills.io/specification) — the open standard
+- [PM Agent Skill](https://github.com/jahonn/pm-agent-skill) — 4-agent PM workflow
+- [Dev Workflow Skill](https://github.com/jahonn/dev-workflow-skill) — 6-phase dev sprint
 
 ## License
 
